@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ribat — Stable Command for Boarding Stables &amp; Riding Schools | إدارة الإسطبلات</title>
+<meta name="description" content="Ribat is a free bilingual English/Arabic stable-management studio for small boarding stables and riding schools: horse registry, vaccination, deworming and farrier calendar, feeding calculator, boarding invoices, lesson timetable, daily rounds and weight tracking. 100% in your browser.">
+<meta name="keywords" content="stable management software, horse boarding, riding school, farrier calendar, horse feeding calculator, إدارة إسطبل, خيول, مدرسة ركوب, إيواء خيول">
+<meta name="author" content="Mohamad Z">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://2mzya.github.io/Ribat/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ribat — Run your stable like a command post">
+<meta property="og:description" content="Horses, health calendar, feeding, invoices, lessons and daily rounds for small stables — free, bilingual EN/AR, 100% local.">
+<meta property="og:url" content="https://2mzya.github.io/Ribat/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e2119">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e2119'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle' fill='%23c9a45c' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Ribat","url":"https://2mzya.github.io/Ribat/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohamad Z"},"description":"Bilingual stable-management studio for boarding stables and riding schools: horse registry, health calendar, feeding calculator, boarding invoices, lesson timetable, daily rounds and weight tracking."}
+</script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#top" aria-label="Ribat home"><span class="brand-mark">R</span><span>Ribat<em> · رباط</em></span></a>
+<nav class="nav" aria-label="Main">
+<a href="#dashboard" data-i18n="navDash">Dashboard</a>
+<a href="#horses" data-i18n="navHorses">Horses</a>
+<a href="#health" data-i18n="navHealth">Health</a>
+<a href="#feeding" data-i18n="navFeed">Feeding</a>
+<a href="#billing" data-i18n="navBill">Billing</a>
+<a href="#lessons" data-i18n="navLessons">Lessons</a>
+<a href="#guide" data-i18n="navGuide">Guide</a>
+<a href="#faq" data-i18n="navFaq">FAQ</a>
+</nav>
+<div class="top-actions">
+<button id="langBtn" class="btn ghost" type="button">العربية</button>
+<button id="printBoardBtn" class="btn gold" type="button" data-i18n="printBoard">Print stable board</button>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="hero-copy">
+<p class="eyebrow" data-i18n="eyebrow">THE STABLE COMMAND STUDIO</p>
+<h1 data-i18n="heroTitle">Run your stable like a command post.</h1>
+<p class="lede" data-i18n="heroLede">Small boarding stables and riding schools lose money and trust in the gaps: a missed vaccination, a farrier visit nobody booked, feed guessed by the scoop, boarding invoices argued over WhatsApp. Ribat closes every gap — horses, health, feeding, billing, lessons and daily rounds in one bilingual studio, entirely in your browser.</p>
+<div class="hero-cta">
+<a class="btn gold big" href="#dashboard" data-i18n="openDash">Open the dashboard</a>
+<button id="sampleBtn" class="btn outline big" type="button" data-i18n="loadSample">Load sample stable</button>
+</div>
+<div class="hero-stats">
+<div><strong>9</strong><span data-i18n="statModules">working modules</span></div>
+<div><strong>EN/AR</strong><span data-i18n="statLang">full RTL bilingual</span></div>
+<div><strong>0</strong><span data-i18n="statBackend">backend &amp; accounts</span></div>
+<div><strong>100%</strong><span data-i18n="statLocal">local &amp; private</span></div>
+</div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<div class="arch"><div class="arch-inner"><span class="horse-glyph">♞</span><span class="arch-name" id="heroStableName">Ribat Stables</span><small data-i18n="heroSub">EST. FOR HORSEMEN</small></div></div>
+<div class="hero-card hc1"><b data-i18n="heroCard1T">Due this week</b><span id="heroDue">—</span></div>
+<div class="hero-card hc2"><b data-i18n="heroCard2T">Occupancy</b><span id="heroOcc">—</span></div>
+</div>
+</section>
+
+<div class="ad-slot" data-i18n="adSlot">Advertisement space — your sponsor here</div>
+
+<section id="dashboard" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="dashEyebrow">COMMAND DASHBOARD</p>
+<h2 data-i18n="dashTitle">Today at the stable</h2>
+<p data-i18n="dashLede">One glance: who is here, what is overdue, what is owed, and what happens today. Everything below feeds this board.</p>
+</div>
+<div class="kpi-grid" id="kpiGrid"></div>
+<div class="grid2">
+<div class="panel"><h3 data-i18n="alertsTitle">Needs attention</h3><div id="alertsList" class="list"></div></div>
+<div class="panel"><h3 data-i18n="todayTitle">Today &amp; next 7 days</h3><div id="upcomingList" class="list"></div></div>
+</div>
+<div class="panel settings-panel">
+<label><span data-i18n="stableName">Stable name</span><input id="stableName" type="text" maxlength="48"></label>
+<label><span data-i18n="stallsTotal">Total stalls</span><input id="stallsTotal" type="number" min="1" max="500"></label>
+<label><span data-i18n="currency">Currency</span><input id="currency" type="text" maxlength="8"></label>
+<button id="exportBtn" class="btn outline" type="button" data-i18n="exportJson">Export backup (JSON)</button>
+<label class="btn outline file-btn"><span data-i18n="importJson">Import backup</span><input id="importFile" type="file" accept="application/json" hidden></label>
+<button id="clearBtn" class="btn danger" type="button" data-i18n="clearAll">Clear all data</button>
+</div>
+</section>
+
+<section id="horses" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="horsesEyebrow">HORSE REGISTRY</p>
+<h2 data-i18n="horsesTitle">Every horse, one card</h2>
+<p data-i18n="horsesLede">Owner, stall, breed, weight, temperament and status — searchable in seconds when an owner calls or a vet arrives.</p>
+</div>
+<div class="panel">
+<div class="form-grid">
+<label><span data-i18n="fName">Horse name *</span><input id="hName" type="text" maxlength="40"></label>
+<label><span data-i18n="fOwner">Owner</span><input id="hOwner" type="text" maxlength="40"></label>
+<label><span data-i18n="fBreed">Breed</span><select id="hBreed"></select></label>
+<label><span data-i18n="fSex">Sex</span><select id="hSex"></select></label>
+<label><span data-i18n="fAge">Age (years)</span><input id="hAge" type="number" min="0" max="40" step="0.5"></label>
+<label><span data-i18n="fWeight">Weight (kg)</span><input id="hWeight" type="number" min="50" max="1200"></label>
+<label><span data-i18n="fStall">Stall</span><input id="hStall" type="text" maxlength="12"></label>
+<label><span data-i18n="fStatus">Status</span><select id="hStatus"></select></label>
+<label><span data-i18n="fTemp">Temperament</span><select id="hTemp"></select></label>
+<label><span data-i18n="fBoard">Monthly board</span><input id="hBoard" type="number" min="0"></label>
+</div>
+<div class="row-actions">
+<button id="addHorseBtn" class="btn gold" type="button" data-i18n="addHorse">Add horse</button>
+<input id="horseSearch" type="search" data-i18n-ph="searchHorses" placeholder="Search name, owner, stall…">
+<select id="horseFilter"></select>
+</div>
+</div>
+<div id="horseGrid" class="horse-grid"></div>
+</section>
+
+<section id="health" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="healthEyebrow">HEALTH CALENDAR</p>
+<h2 data-i18n="healthTitle">Never miss a due date again</h2>
+<p data-i18n="healthLede">Vaccinations, deworming, farrier, dental and vet visits with automatic next-due dates. Overdue items turn red on the dashboard until they are done.</p>
+</div>
+<div class="panel">
+<div class="form-grid">
+<label><span data-i18n="fHorse">Horse</span><select id="eHorse"></select></label>
+<label><span data-i18n="fType">Type</span><select id="eType"></select></label>
+<label><span data-i18n="fDate">Date done</span><input id="eDate" type="date"></label>
+<label><span data-i18n="fInterval">Repeat every (days)</span><input id="eInterval" type="number" min="1" max="730"></label>
+<label><span data-i18n="fNote">Note</span><input id="eNote" type="text" maxlength="80"></label>
+</div>
+<div class="row-actions">
+<button id="addEventBtn" class="btn gold" type="button" data-i18n="addEvent">Record &amp; schedule next</button>
+<select id="eventFilter"></select>
+</div>
+</div>
+<div class="panel"><div id="eventList" class="list"></div></div>
+</section>
+
+<section id="feeding" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="feedEyebrow">FEEDING STUDIO</p>
+<h2 data-i18n="feedTitle">Feed by weight, not by guess</h2>
+<p data-i18n="feedLede">A transparent ration model from body weight and workload: hay, concentrate, cost per day and month — then a whole-stable feed-room shopping list.</p>
+</div>
+<div class="grid2">
+<div class="panel">
+<div class="form-grid">
+<label><span data-i18n="fHorse">Horse</span><select id="fdHorse"></select></label>
+<label><span data-i18n="fWork">Workload</span><select id="fdWork"></select></label>
+<label><span data-i18n="hayPrice">Hay price / kg</span><input id="hayPrice" type="number" min="0" step="0.01"></label>
+<label><span data-i18n="concPrice">Concentrate price / kg</span><input id="concPrice" type="number" min="0" step="0.01"></label>
+<label><span data-i18n="mealsDay">Meals per day</span><select id="mealsDay"><option>2</option><option selected>3</option><option>4</option></select></label>
+</div>
+<div id="rationOut" class="ration-out"></div>
+</div>
+<div class="panel">
+<h3 data-i18n="feedRoomTitle">Feed-room shopping list</h3>
+<p class="muted" data-i18n="feedRoomLede">Aggregated for every horse in work, using each horse's saved workload.</p>
+<div id="feedRoomOut" class="list"></div>
+<button id="copyFeedBtn" class="btn outline" type="button" data-i18n="copyList">Copy list</button>
+</div>
+</div>
+</section>
+
+<section id="billing" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="billEyebrow">BOARDING &amp; BILLING</p>
+<h2 data-i18n="billTitle">Invoices owners cannot argue with</h2>
+<p data-i18n="billLede">Monthly board plus extras — farrier, transport, lessons, medication — turned into a clean printable invoice with paid / unpaid tracking.</p>
+</div>
+<div class="grid2">
+<div class="panel">
+<div class="form-grid">
+<label><span data-i18n="fHorse">Horse</span><select id="iHorse"></select></label>
+<label><span data-i18n="fMonth">Month</span><input id="iMonth" type="month"></label>
+<label><span data-i18n="extraLabel">Extra (label)</span><input id="iExtraLabel" type="text" maxlength="40"></label>
+<label><span data-i18n="extraAmount">Extra amount</span><input id="iExtraAmount" type="number" min="0" step="0.01"></label>
+</div>
+<div class="row-actions">
+<button id="addExtraBtn" class="btn outline" type="button" data-i18n="addExtra">Add extra</button>
+<button id="makeInvoiceBtn" class="btn gold" type="button" data-i18n="makeInvoice">Create invoice</button>
+</div>
+<div id="extrasList" class="list"></div>
+<div id="invoicePreview" class="invoice-preview"></div>
+</div>
+<div class="panel">
+<h3 data-i18n="invoicesTitle">Invoices</h3>
+<div id="billingSummary" class="billing-summary"></div>
+<div id="invoiceList" class="list"></div>
+</div>
+</div>
+</section>
+
+<section id="lessons" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="lessonsEyebrow">LESSONS &amp; ARENA</p>
+<h2 data-i18n="lessonsTitle">A timetable that protects your school horses</h2>
+<p data-i18n="lessonsLede">Book riders, instructors and horses by the hour. Ribat warns you before a school horse is worked past its daily limit.</p>
+</div>
+<div class="panel">
+<div class="form-grid">
+<label><span data-i18n="fDay">Day</span><select id="lDay"></select></label>
+<label><span data-i18n="fTime">Time</span><input id="lTime" type="time" value="16:00"></label>
+<label><span data-i18n="fRider">Rider</span><input id="lRider" type="text" maxlength="40"></label>
+<label><span data-i18n="fInstructor">Instructor</span><input id="lInstructor" type="text" maxlength="40"></label>
+<label><span data-i18n="fHorse">Horse</span><select id="lHorse"></select></label>
+<label><span data-i18n="fDuration">Duration (min)</span><select id="lDuration"><option>30</option><option selected>45</option><option>60</option><option>90</option></select></label>
+<label><span data-i18n="maxHours">Max horse hours / day</span><input id="maxHours" type="number" min="1" max="8" step="0.5"></label>
+</div>
+<div class="row-actions"><button id="addLessonBtn" class="btn gold" type="button" data-i18n="addLesson">Book lesson</button><span id="lessonWarn" class="warn"></span></div>
+</div>
+<div id="weekGrid" class="week-grid"></div>
+</section>
+
+<section id="rounds" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="roundsEyebrow">DAILY ROUNDS &amp; CONDITION</p>
+<h2 data-i18n="roundsTitle">Morning and evening, nothing forgotten</h2>
+<p data-i18n="roundsLede">A generated rounds checklist from your actual horses and due items, plus weight and body-condition tracking with a girth-tape estimator.</p>
+</div>
+<div class="grid2">
+<div class="panel">
+<div class="row-actions">
+<select id="roundShift"></select>
+<button id="printRoundsBtn" class="btn outline" type="button" data-i18n="printRounds">Print rounds</button>
+<span id="roundsProgress" class="muted"></span>
+</div>
+<div id="roundsList" class="list"></div>
+</div>
+<div class="panel">
+<h3 data-i18n="weightTitle">Weight &amp; condition</h3>
+<div class="form-grid">
+<label><span data-i18n="fHorse">Horse</span><select id="wHorse"></select></label>
+<label><span data-i18n="girthCm">Heart girth (cm)</span><input id="girthCm" type="number" min="80" max="260"></label>
+<label><span data-i18n="lengthCm">Body length (cm)</span><input id="lengthCm" type="number" min="80" max="260"></label>
+<label><span data-i18n="bcs">Body condition (1–9)</span><input id="bcs" type="range" min="1" max="9" step="0.5" value="5"></label>
+</div>
+<div id="weightOut" class="ration-out"></div>
+<div class="row-actions"><button id="saveWeightBtn" class="btn gold" type="button" data-i18n="saveWeight">Save measurement</button></div>
+<canvas id="weightChart" width="560" height="200" aria-label="Weight history chart"></canvas>
+<div id="weightList" class="list"></div>
+</div>
+</div>
+</section>
+
+<div class="ad-slot" data-i18n="adSlot">Advertisement space — your sponsor here</div>
+
+<section id="guide" class="section">
+<div class="section-head">
+<p class="eyebrow" data-i18n="guideEyebrow">STABLE GUIDE</p>
+<h2 data-i18n="guideTitle">Good stablekeeping, in nine habits</h2>
+</div>
+<div id="guideGrid" class="guide-grid"></div>
+</section>
+
+<section id="faq" class="section">
+<div class="section-head">
+<p class="eyebrow">FAQ</p>
+<h2 data-i18n="faqTitle">Questions, answered plainly</h2>
+</div>
+<div id="faqList" class="faq-list"></div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-brand">Ribat · رباط</div>
+<p data-i18n="footerNote">Estimates in Ribat (rations, weight, due dates) are planning aids, not veterinary advice. Always confirm health, feeding and medication decisions with your veterinarian.</p>
+<p class="footer-by"><a href="https://2mzya.github.io/" target="_blank" rel="noopener">BY MOHAMAD Z</a> · v2026.12.01</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
